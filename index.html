@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pavlos · Synthetic biologist</title>
+<meta name="description" content="Portfolio of Pavlos, a synthetic biologist working on DNA assembly, enzyme engineering and recombinant proteins.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F1F4F6; --panel:#E4EAEE; --ink:#13232D; --muted:#51656F;
+  --line:#C3CFD6; --accent:#2F3FD6; --band:#13232D;
+  --head:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --body:"Source Serif 4",Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#10191F;--panel:#18252D;--ink:#E6EDF1;--muted:#98AAB4;--line:#2B3C46;--accent:#8E9AFF;--band:#E6EDF1}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:1.5rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.65 var(--body)}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{display:grid;grid-template-columns:15rem minmax(0,1fr);gap:4rem;max-width:68rem;margin:0 auto;padding:3rem 1.5rem 5rem}
+aside{position:sticky;top:3rem;align-self:start}
+aside .name{font:700 1.5rem/1.2 var(--head);margin:0 0 .25rem}
+aside .role{margin:0 0 2rem;color:var(--muted);font-size:.95rem}
+nav ul{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+nav a{display:block;padding:.3rem 0 .3rem 1rem;margin-left:-2px;border-left:2px solid transparent;color:var(--muted);text-decoration:none;font:500 .95rem var(--head)}
+nav a:hover,nav a.on{color:var(--ink);border-left-color:var(--accent)}
+section{padding:0 0 3.5rem}
+h2{font:700 1.5rem/1.2 var(--head);margin:0 0 1.25rem;padding-top:.5rem;border-top:2px solid var(--ink)}
+h1{font:700 clamp(2.2rem,5vw,3.4rem)/1.08 var(--head);letter-spacing:-.02em;margin:0 0 1.25rem;max-width:18ch}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 9rem;gap:2rem;align-items:start;padding-bottom:3.5rem}
+.lead{font-size:1.2rem;max-width:36rem;margin:0 0 1.5rem}
+.ladder{width:100%;height:auto;color:var(--ink)}
+.ladder text{font:500 9px var(--head);fill:var(--muted)}
+.ladder rect{fill:var(--band)}
+.btns a{display:inline-block;margin:0 .5rem .5rem 0;padding:.5rem 1rem;border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;font:500 .95rem var(--head);border-radius:3px}
+.btns a:first-child{background:var(--ink);color:var(--paper)}
+.btns a:hover{border-color:var(--accent)}
+.row{display:grid;grid-template-columns:7rem minmax(0,1fr);gap:1.5rem;padding:1.1rem 0;border-bottom:1px solid var(--line)}
+.row:first-of-type{padding-top:0}
+.row .when{font:500 .9rem var(--head);color:var(--muted);padding-top:.2rem}
+.row h3{font:700 1.1rem/1.3 var(--head);margin:0 0 .25rem}
+.row p{margin:0;max-width:40rem}
+.tags{margin:.5rem 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:.4rem}
+.tags li{font:500 .8rem var(--head);background:var(--panel);padding:.15rem .55rem;border-radius:3px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1.5rem}
+.skills h3{font:700 1rem var(--head);margin:0 0 .4rem}
+.skills p{margin:0;color:var(--muted);font-size:1rem}
+.pub{margin:0 0 1.1rem;padding-left:1rem;border-left:3px solid var(--line)}
+.pub .t{font-weight:600}
+.pub .m{color:var(--muted);font-size:.95rem;display:block}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:.9rem 0;font:700 1.05rem var(--head);list-style:none;display:flex;justify-content:space-between;gap:1rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-weight:500;color:var(--accent)}
+details[open] summary::after{content:"−"}
+details .body{padding:0 0 1.2rem;max-width:40rem}
+details .body ol{margin:.5rem 0 0;padding-left:1.3rem}
+.note{font-size:.9rem;color:var(--muted);margin:1.2rem 0 0}
+footer{color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);padding-top:1rem}
+@media (max-width:52rem){
+  .wrap{grid-template-columns:1fr;gap:2rem;padding-top:1.5rem}
+  aside{position:static}
+  nav ul{display:flex;flex-wrap:wrap;gap:.25rem 1rem;border-left:0}
+  nav a{padding:.2rem 0;border-left:0;border-bottom:2px solid transparent;margin:0}
+  nav a:hover,nav a.on{border-bottom-color:var(--accent)}
+  .hero{grid-template-columns:1fr}
+  .ladder{max-width:9rem}
+  .row{grid-template-columns:1fr;gap:.2rem}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<aside>
+  <p class="name">Pavlos</p>
+  <p class="role">Synthetic biologist<br>Cyprus</p>
+  <nav aria-label="Sections">
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#protocols">Protocols</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</aside>
+
+<main>
+  <div class="hero" id="top">
+    <div>
+      <h1>I build and test new ways to assemble DNA.</h1>
+      <p class="lead">I'm a synthetic biologist in R&amp;D at Genion. My work covers molecular cloning, enzyme engineering and recombinant protein production.</p>
+      <div class="btns">
+        <a href="#projects">See projects</a>
+        <a href="#protocols">Read protocols</a>
+      </div>
+    </div>
+    <svg class="ladder" viewBox="0 0 120 190" role="img" aria-label="DNA ladder with bands from 10,000 to 250 base pairs">
+      <rect x="40" y="10" width="70" height="5"/>
+      <rect x="40" y="32" width="70" height="5"/>
+      <rect x="40" y="58" width="70" height="4"/>
+      <rect x="40" y="86" width="70" height="4"/>
+      <rect x="40" y="114" width="70" height="3"/>
+      <rect x="40" y="146" width="70" height="3"/>
+      <rect x="40" y="176" width="70" height="2"/>
+      <text x="0" y="16">10 kb</text><text x="0" y="38">5 kb</text><text x="0" y="63">3 kb</text>
+      <text x="0" y="91">2 kb</text><text x="0" y="119">1 kb</text><text x="0" y="151">500</text><text x="0" y="181">250</text>
+    </svg>
+  </div>
+
+  <section id="about">
+    <h2>About</h2>
+    <p>I hold a master's degree in pathology and a bachelor's in biology. Before Genion I worked on RNAi-based antifungal research and on protein-based antiviral constructs. I now do the hands-on development of a new DNA assembly method, from the first proof of concept through troubleshooting and optimization.</p>
+    <p>I'm also interested in applied biotech, such as recombinant food proteins, and in analysing data with R.</p>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="row">
+      <div class="when">2026 – now</div>
+      <div>
+        <h3>Novel DNA assembly method</h3>
+        <p>Proof of concept and ongoing optimization of a new assembly approach at Genion. [Add what you can share publicly: the problem, the result, a figure.]</p>
+        <ul class="tags"><li>Cloning</li><li>Enzyme engineering</li><li>Gel analysis</li></ul>
+      </div>
+    </div>
+    <div class="row">
+      <div class="when">[Year]</div>
+      <div>
+        <h3>Recombinant casein for a vegan cheese analog</h3>
+        <p>Construct design and expression strategy for a recombinant casein, including host and vector choices. [Add outcome and your role.]</p>
+        <ul class="tags"><li>Recombinant proteins</li><li>Construct design</li></ul>
+      </div>
+    </div>
+    <div class="row">
+      <div class="when">[Year]</div>
+      <div>
+        <h3>dsRNA for crop protection</h3>
+        <p>Materials on RNAi-based pest and pathogen control in agriculture, including regulatory and competitive positioning. [Link to slides or report if public.]</p>
+        <ul class="tags"><li>RNAi</li><li>AgBio</li></ul>
+      </div>
+    </div>
+    <div class="row">
+      <div class="when">[Year]</div>
+      <div>
+        <h3>Protein-based antiviral constructs</h3>
+        <p>Design and expression of antiviral protein constructs during earlier lab work. [Add details.]</p>
+        <ul class="tags"><li>Protein expression</li><li>Antivirals</li></ul>
+      </div>
+    </div>
+    <p class="note">Only list work your employer and collaborators are happy to see public.</p>
+  </section>
+
+  <section id="publications">
+    <h2>Publications</h2>
+    <div class="pub">
+      <span class="t">[Title of paper or thesis]</span>
+      <span class="m">[Authors, with your name in bold] · [Journal or institution], [Year] · <a href="#">DOI</a></span>
+    </div>
+    <div class="pub">
+      <span class="t">[Master's thesis title]</span>
+      <span class="m">[University], [Year] · <a href="#">PDF</a></span>
+    </div>
+    <p class="note">Posters, talks and preprints can go here too. Delete this list if you have none yet.</p>
+  </section>
+
+  <section id="protocols">
+    <h2>Protocols</h2>
+    <p>Methods I use often, written as I run them. Open one to read the steps.</p>
+    <details>
+      <summary>Agarose gel electrophoresis</summary>
+      <div class="body">
+        <p>Checks the size and quality of DNA fragments or PCR products.</p>
+        <ol>
+          <li>[Gel percentage and buffer]</li>
+          <li>[Stain and loading volumes]</li>
+          <li>[Run conditions]</li>
+          <li>[Imaging and notes]</li>
+        </ol>
+      </div>
+    </details>
+    <details>
+      <summary>Recombinant protein expression test</summary>
+      <div class="body">
+        <p>Small-scale expression to compare constructs before scaling up.</p>
+        <ol>
+          <li>[Host strain and growth medium]</li>
+          <li>[Induction conditions]</li>
+          <li>[Lysis and fractions]</li>
+          <li>[SDS-PAGE analysis]</li>
+        </ol>
+      </div>
+    </details>
+    <details>
+      <summary>Restriction cloning</summary>
+      <div class="body">
+        <p>Standard digest and ligation workflow.</p>
+        <ol>
+          <li>[Digest setup]</li>
+          <li>[Cleanup]</li>
+          <li>[Ligation ratio]</li>
+          <li>[Transformation and screening]</li>
+        </ol>
+      </div>
+    </details>
+    <p class="note">For longer protocols, link to a PDF or a protocols.io page instead of writing the steps here.</p>
+  </section>
+
+  <section id="experience">
+    <h2>Experience and education</h2>
+    <div class="row">
+      <div class="when">2026 – now</div>
+      <div><h3>Synthetic biologist, Genion</h3><p>R&amp;D on a novel DNA assembly method. Cyprus.</p></div>
+    </div>
+    <div class="row">
+      <div class="when">[Years]</div>
+      <div><h3>Laboratory work, Biochemia Diagnostic Labs</h3><p>[Describe your lab role.]</p></div>
+    </div>
+    <div class="row">
+      <div class="when">[Years]</div>
+      <div><h3>MSc Pathology</h3><p>[University]. Research on [topic].</p></div>
+    </div>
+    <div class="row">
+      <div class="when">[Years]</div>
+      <div><h3>BSc Biology</h3><p>[University]</p></div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div><h3>Wet lab</h3><p>Molecular cloning, enzyme engineering, recombinant protein production, gel analysis.</p></div>
+      <div><h3>Computational</h3><p>Bioinformatics in R. [Add sequence design tools you use.]</p></div>
+      <div><h3>Languages</h3><p>[English, Greek, and others you want to list.]</p></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>I'm open to collaborations and to roles that involve regular travel.</p>
+    <p><a href="mailto:saridis70@gmail.com">saridis70@gmail.com</a><br>
+    <a href="#">LinkedIn</a> · <a href="#">GitHub</a> · <a href="#">Google Scholar</a></p>
+  </section>
+
+  <footer>© <span id="yr">2026</span> Pavlos</footer>
+</main>
+
+</div>
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+(function(){
+  var links = document.querySelectorAll('nav a');
+  if(!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        links.forEach(function(l){ l.classList.toggle('on', l.getAttribute('href') === '#'+e.target.id); });
+      }
+    });
+  },{rootMargin:'-20% 0px -70% 0px'});
+  document.querySelectorAll('main section').forEach(function(s){ io.observe(s); });
+})();
+</script>
+</body>
+</html>
