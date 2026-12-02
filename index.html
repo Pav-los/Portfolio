@@ -3,21 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pavlos · Synthetic biologist</title>
-<meta name="description" content="Portfolio of Pavlos, a synthetic biologist working on DNA assembly, enzyme engineering and recombinant proteins.">
+<title>Pavlos Saridis · Biotechnologist</title>
+<meta name="description" content="Portfolio of Pavlos Saridis: molecular cloning, enzyme engineering, recombinant proteins and DNA assembly. Publications and lab protocols.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
 <style>
-:root{
-  --paper:#F1F4F6; --panel:#E4EAEE; --ink:#13232D; --muted:#51656F;
-  --line:#C3CFD6; --accent:#2F3FD6; --band:#13232D;
-  --head:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
-  --body:"Source Serif 4",Georgia,"Times New Roman",serif;
-}
-@media (prefers-color-scheme:dark){
-  :root{--paper:#10191F;--panel:#18252D;--ink:#E6EDF1;--muted:#98AAB4;--line:#2B3C46;--accent:#8E9AFF;--band:#E6EDF1}
-}
+:root{--paper:#F1F4F6;--panel:#E4EAEE;--ink:#13232D;--muted:#51656F;--line:#C3CFD6;--accent:#2F3FD6;--head:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;--body:"Source Serif 4",Georgia,serif}
+@media (prefers-color-scheme:dark){:root{--paper:#10191F;--panel:#18252D;--ink:#E6EDF1;--muted:#98AAB4;--line:#2B3C46;--accent:#8E9AFF}}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:1.5rem}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -26,8 +19,8 @@ a{color:var(--accent);text-underline-offset:3px}
 a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .wrap{display:grid;grid-template-columns:15rem minmax(0,1fr);gap:4rem;max-width:68rem;margin:0 auto;padding:3rem 1.5rem 5rem}
 aside{position:sticky;top:3rem;align-self:start}
-aside .name{font:700 1.5rem/1.2 var(--head);margin:0 0 .25rem}
-aside .role{margin:0 0 2rem;color:var(--muted);font-size:.95rem}
+.name{font:700 1.5rem/1.2 var(--head);margin:0 0 .25rem}
+.role{margin:0 0 2rem;color:var(--muted);font-size:.95rem}
 nav ul{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
 nav a{display:block;padding:.3rem 0 .3rem 1rem;margin-left:-2px;border-left:2px solid transparent;color:var(--muted);text-decoration:none;font:500 .95rem var(--head)}
 nav a:hover,nav a.on{color:var(--ink);border-left-color:var(--accent)}
@@ -36,240 +29,216 @@ h2{font:700 1.5rem/1.2 var(--head);margin:0 0 1.25rem;padding-top:.5rem;border-t
 h1{font:700 clamp(2.2rem,5vw,3.4rem)/1.08 var(--head);letter-spacing:-.02em;margin:0 0 1.25rem;max-width:18ch}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) 9rem;gap:2rem;align-items:start;padding-bottom:3.5rem}
 .lead{font-size:1.2rem;max-width:36rem;margin:0 0 1.5rem}
-.ladder{width:100%;height:auto;color:var(--ink)}
+.ladder{width:100%;height:auto}
 .ladder text{font:500 9px var(--head);fill:var(--muted)}
-.ladder rect{fill:var(--band)}
+.ladder rect{fill:var(--ink)}
 .btns a{display:inline-block;margin:0 .5rem .5rem 0;padding:.5rem 1rem;border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;font:500 .95rem var(--head);border-radius:3px}
 .btns a:first-child{background:var(--ink);color:var(--paper)}
 .btns a:hover{border-color:var(--accent)}
-.row{display:grid;grid-template-columns:7rem minmax(0,1fr);gap:1.5rem;padding:1.1rem 0;border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:8rem minmax(0,1fr);gap:1.5rem;padding:1.1rem 0;border-bottom:1px solid var(--line)}
 .row:first-of-type{padding-top:0}
-.row .when{font:500 .9rem var(--head);color:var(--muted);padding-top:.2rem}
+.when{font:500 .9rem var(--head);color:var(--muted);padding-top:.2rem}
 .row h3{font:700 1.1rem/1.3 var(--head);margin:0 0 .25rem}
 .row p{margin:0;max-width:40rem}
 .tags{margin:.5rem 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:.4rem}
 .tags li{font:500 .8rem var(--head);background:var(--panel);padding:.15rem .55rem;border-radius:3px}
 .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1.5rem}
-.skills h3{font:700 1rem var(--head);margin:0 0 .4rem}
+.skills h3,.grp{font:700 1rem var(--head);margin:0 0 .4rem}
 .skills p{margin:0;color:var(--muted);font-size:1rem}
 .pub{margin:0 0 1.1rem;padding-left:1rem;border-left:3px solid var(--line)}
 .pub .t{font-weight:600}
 .pub .m{color:var(--muted);font-size:.95rem;display:block}
+.grp{margin:2rem 0 .3rem;color:var(--muted)}
 details{border-bottom:1px solid var(--line)}
 summary{cursor:pointer;padding:.9rem 0;font:700 1.05rem var(--head);list-style:none;display:flex;justify-content:space-between;gap:1rem}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"+";font-weight:500;color:var(--accent)}
 details[open] summary::after{content:"−"}
-details .body{padding:0 0 1.2rem;max-width:40rem}
-details .body ol{margin:.5rem 0 0;padding-left:1.3rem}
+.body{padding:0 0 1.2rem;max-width:40rem}
+.body p{margin:.3rem 0}
+.body ul{margin:.3rem 0;padding-left:1.2rem}
+.body li{margin:.15rem 0}
 .note{font-size:.9rem;color:var(--muted);margin:1.2rem 0 0}
 footer{color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);padding-top:1rem}
 @media (max-width:52rem){
-  .wrap{grid-template-columns:1fr;gap:2rem;padding-top:1.5rem}
-  aside{position:static}
-  nav ul{display:flex;flex-wrap:wrap;gap:.25rem 1rem;border-left:0}
-  nav a{padding:.2rem 0;border-left:0;border-bottom:2px solid transparent;margin:0}
-  nav a:hover,nav a.on{border-bottom-color:var(--accent)}
-  .hero{grid-template-columns:1fr}
-  .ladder{max-width:9rem}
-  .row{grid-template-columns:1fr;gap:.2rem}
-}
+.wrap{grid-template-columns:1fr;gap:2rem;padding-top:1.5rem}
+aside{position:static}
+nav ul{display:flex;flex-wrap:wrap;gap:.25rem 1rem;border-left:0}
+nav a{padding:.2rem 0;border-left:0;border-bottom:2px solid transparent;margin:0}
+nav a:hover,nav a.on{border-bottom-color:var(--accent)}
+.hero{grid-template-columns:1fr}
+.ladder{max-width:9rem}
+.row{grid-template-columns:1fr;gap:.2rem}}
 </style>
 </head>
 <body>
 <div class="wrap">
-
 <aside>
-  <p class="name">Pavlos</p>
-  <p class="role">Synthetic biologist<br>Cyprus</p>
-  <nav aria-label="Sections">
-    <ul>
-      <li><a href="#about">About</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#publications">Publications</a></li>
-      <li><a href="#protocols">Protocols</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </nav>
+<p class="name">Pavlos Saridis</p>
+<p class="role">Biotechnologist<br>Nicosia, Cyprus</p>
+<nav aria-label="Sections"><ul>
+<li><a href="#about">About</a></li><li><a href="#projects">Projects</a></li><li><a href="#publications">Publications</a></li><li><a href="#protocols">Protocols</a></li><li><a href="#experience">Experience</a></li><li><a href="#skills">Skills</a></li><li><a href="#contact">Contact</a></li>
+</ul></nav>
 </aside>
-
 <main>
-  <div class="hero" id="top">
-    <div>
-      <h1>I build and test new ways to assemble DNA.</h1>
-      <p class="lead">I'm a synthetic biologist in R&amp;D at Genion. My work covers molecular cloning, enzyme engineering and recombinant protein production.</p>
-      <div class="btns">
-        <a href="#projects">See projects</a>
-        <a href="#protocols">Read protocols</a>
-      </div>
-    </div>
-    <svg class="ladder" viewBox="0 0 120 190" role="img" aria-label="DNA ladder with bands from 10,000 to 250 base pairs">
-      <rect x="40" y="10" width="70" height="5"/>
-      <rect x="40" y="32" width="70" height="5"/>
-      <rect x="40" y="58" width="70" height="4"/>
-      <rect x="40" y="86" width="70" height="4"/>
-      <rect x="40" y="114" width="70" height="3"/>
-      <rect x="40" y="146" width="70" height="3"/>
-      <rect x="40" y="176" width="70" height="2"/>
-      <text x="0" y="16">10 kb</text><text x="0" y="38">5 kb</text><text x="0" y="63">3 kb</text>
-      <text x="0" y="91">2 kb</text><text x="0" y="119">1 kb</text><text x="0" y="151">500</text><text x="0" y="181">250</text>
-    </svg>
-  </div>
+<div class="hero">
+<div>
+<h1>I build and test new ways to assemble DNA.</h1>
+<p class="lead">R&amp;D scientist at GENEON, working on a novel DNA assembly method. My background is in molecular cloning, enzyme engineering and recombinant protein production.</p>
+<div class="btns"><a href="#projects">See projects</a><a href="#protocols">Read protocols</a></div>
+</div>
+<svg class="ladder" viewBox="0 0 120 190" role="img" aria-label="DNA ladder with bands from 10,000 to 250 base pairs">
+<rect x="40" y="10" width="70" height="5"/><rect x="40" y="32" width="70" height="5"/><rect x="40" y="58" width="70" height="4"/><rect x="40" y="86" width="70" height="4"/><rect x="40" y="114" width="70" height="3"/><rect x="40" y="146" width="70" height="3"/><rect x="40" y="176" width="70" height="2"/>
+<text x="0" y="16">10 kb</text><text x="0" y="38">5 kb</text><text x="0" y="63">3 kb</text><text x="0" y="91">2 kb</text><text x="0" y="119">1 kb</text><text x="0" y="151">500</text><text x="0" y="181">250</text>
+</svg>
+</div>
 
-  <section id="about">
-    <h2>About</h2>
-    <p>I hold a master's degree in pathology and a bachelor's in biology. Before Genion I worked on RNAi-based antifungal research and on protein-based antiviral constructs. I now do the hands-on development of a new DNA assembly method, from the first proof of concept through troubleshooting and optimization.</p>
-    <p>I'm also interested in applied biotech, such as recombinant food proteins, and in analysing data with R.</p>
-  </section>
+<section id="about">
+<h2>About</h2>
+<p>I'm a biologist with an MSc in Biotechnology from the National and Kapodistrian University of Athens. My work spans molecular biology, protein production and applied biotechnology: minibinder proteins against viruses, enzymes for industrial use, and gene-silencing strategies against plant pathogens.</p>
+<p>I have also worked in diagnostic laboratories running qPCR and ELISA assays, and in customer-facing roles that sharpened how I communicate science.</p>
+</section>
 
-  <section id="projects">
-    <h2>Projects</h2>
-    <div class="row">
-      <div class="when">2026 – now</div>
-      <div>
-        <h3>Novel DNA assembly method</h3>
-        <p>Proof of concept and ongoing optimization of a new assembly approach at Genion. [Add what you can share publicly: the problem, the result, a figure.]</p>
-        <ul class="tags"><li>Cloning</li><li>Enzyme engineering</li><li>Gel analysis</li></ul>
-      </div>
-    </div>
-    <div class="row">
-      <div class="when">[Year]</div>
-      <div>
-        <h3>Recombinant casein for a vegan cheese analog</h3>
-        <p>Construct design and expression strategy for a recombinant casein, including host and vector choices. [Add outcome and your role.]</p>
-        <ul class="tags"><li>Recombinant proteins</li><li>Construct design</li></ul>
-      </div>
-    </div>
-    <div class="row">
-      <div class="when">[Year]</div>
-      <div>
-        <h3>dsRNA for crop protection</h3>
-        <p>Materials on RNAi-based pest and pathogen control in agriculture, including regulatory and competitive positioning. [Link to slides or report if public.]</p>
-        <ul class="tags"><li>RNAi</li><li>AgBio</li></ul>
-      </div>
-    </div>
-    <div class="row">
-      <div class="when">[Year]</div>
-      <div>
-        <h3>Protein-based antiviral constructs</h3>
-        <p>Design and expression of antiviral protein constructs during earlier lab work. [Add details.]</p>
-        <ul class="tags"><li>Protein expression</li><li>Antivirals</li></ul>
-      </div>
-    </div>
-    <p class="note">Only list work your employer and collaborators are happy to see public.</p>
-  </section>
+<section id="projects">
+<h2>Projects</h2>
+<div class="row"><div class="when">2026 – now</div><div>
+<h3>Novel DNA assembly method, GENEON</h3>
+<p>I did the proof-of-concept work for a new DNA assembly approach and continue to develop and optimize it. Details are confidential.</p>
+<ul class="tags"><li>DNA assembly</li><li>Cloning</li><li>Enzyme engineering</li></ul></div></div>
+<div class="row"><div class="when">2024 – 2025</div><div>
+<h3>Gene silencing against fungal pathogens</h3>
+<p>Designed HIGS constructs (TRV1/TRV2 vectors in <em>A. tumefaciens</em>) and SIGS constructs (L4440 plasmid, dsRNA made in <em>E. coli</em> HT115) against <em>V. dahliae</em> and <em>P. chlamydospora</em>, tested on tomato, cucumber, tobacco and Arabidopsis. Pathogenicity genes were found with bioinformatics.</p>
+<ul class="tags"><li>RNAi</li><li>HIGS</li><li>SIGS</li><li>Plant pathology</li></ul></div></div>
+<div class="row"><div class="when">2024</div><div>
+<h3>Minibinder proteins against coronaviruses</h3>
+<p>At the National Institute of Chemistry in Ljubljana I produced and purified over 30 minibinders targeting SARS-CoV-1, SARS-CoV-2 and MERS spike proteins. I measured binding affinity by ELISA and thermostability by circular dichroism.</p>
+<ul class="tags"><li>Protein purification</li><li>ELISA</li><li>Circular dichroism</li></ul></div></div>
+<div class="row"><div class="when">2022 – 2023</div><div>
+<h3>Carbonic anhydrases from extreme environments</h3>
+<p>My MSc thesis in the Skretas Lab characterized novel enzymes CA89 and CA201 out of eight candidates. I optimized expression in <em>E. coli</em> and measured activity, dissociation constants and thermostability. The work contributed to a paper in <em>Environmental Science &amp; Technology</em>.</p>
+<ul class="tags"><li>Enzyme engineering</li><li>Stopped-flow</li><li>Chromatography</li></ul></div></div>
+<div class="row"><div class="when">2019 – 2020</div><div>
+<h3>Stomata of <em>Pancratium maritimum</em></h3>
+<p>My BSc thesis studied the unusual stomatal structure of this plant using immunostaining and fluorescence microscopy. It became my first-author paper.</p>
+<ul class="tags"><li>Microscopy</li><li>Immunostaining</li></ul></div></div>
+</section>
 
-  <section id="publications">
-    <h2>Publications</h2>
-    <div class="pub">
-      <span class="t">[Title of paper or thesis]</span>
-      <span class="m">[Authors, with your name in bold] · [Journal or institution], [Year] · <a href="#">DOI</a></span>
-    </div>
-    <div class="pub">
-      <span class="t">[Master's thesis title]</span>
-      <span class="m">[University], [Year] · <a href="#">PDF</a></span>
-    </div>
-    <p class="note">Posters, talks and preprints can go here too. Delete this list if you have none yet.</p>
-  </section>
+<section id="publications">
+<h2>Publications</h2>
+<div class="pub"><span class="t">ProteoSeeker: A Feature-Rich Metagenomic Analysis Tool for Accessible and Comprehensive Metagenomic Exploration</span><span class="m">Filis G, Bezantakou D, Rigkos K, Noti D, <strong>Saridis P</strong>, Zarafeta D, Skretas G. <em>Advanced Science</em>, 2025. <a href="https://doi.org/10.1002/advs.202414877">doi:10.1002/advs.202414877</a></span></div>
+<div class="pub"><span class="t">Biomimetic CO₂ Capture Unlocked through Enzyme Mining: Discovery of a Highly Thermo- and Alkali-Stable Carbonic Anhydrase</span><span class="m">Rigkos K, Filis G, Antonopoulou I, de Oliveira Maciel A, <strong>Saridis P</strong>, Zarafeta D, Skretas G. <em>Environmental Science &amp; Technology</em>, 2024. <a href="https://doi.org/10.1021/acs.est.4c04291">doi:10.1021/acs.est.4c04291</a></span></div>
+<div class="pub"><span class="t">Stomata in Close Contact: The Case of <em>Pancratium maritimum</em> L. (Amaryllidaceae)</span><span class="m"><strong>Saridis P</strong>, Georgiadou X, Shtein I, Pouris J, Panteris E, Rhizopoulou S, Constantinidis T, Giannoutsou E, Adamakis IDS. <em>Plants</em>, 2022. <a href="https://doi.org/10.3390/plants11233377">doi:10.3390/plants11233377</a></span></div>
+<p class="grp">Conference posters</p>
+<div class="pub"><span class="t">A Novel Ultrastable Carbonic Anhydrase for Efficient CO₂ Sequestration discovered through Large-Scale Metagenomic Analysis</span><span class="m">73rd National Conference of the Hellenic Society of Biochemistry and Molecular Biology, Athens, December 2023</span></div>
+<div class="pub"><span class="t">A special feature of the stomata structure in the Amaryllidaceae family</span><span class="m">8th Balkan Botanical Congress, Athens, July 2022</span></div>
+</section>
 
-  <section id="protocols">
-    <h2>Protocols</h2>
-    <p>Methods I use often, written as I run them. Open one to read the steps.</p>
-    <details>
-      <summary>Agarose gel electrophoresis</summary>
-      <div class="body">
-        <p>Checks the size and quality of DNA fragments or PCR products.</p>
-        <ol>
-          <li>[Gel percentage and buffer]</li>
-          <li>[Stain and loading volumes]</li>
-          <li>[Run conditions]</li>
-          <li>[Imaging and notes]</li>
-        </ol>
-      </div>
-    </details>
-    <details>
-      <summary>Recombinant protein expression test</summary>
-      <div class="body">
-        <p>Small-scale expression to compare constructs before scaling up.</p>
-        <ol>
-          <li>[Host strain and growth medium]</li>
-          <li>[Induction conditions]</li>
-          <li>[Lysis and fractions]</li>
-          <li>[SDS-PAGE analysis]</li>
-        </ol>
-      </div>
-    </details>
-    <details>
-      <summary>Restriction cloning</summary>
-      <div class="body">
-        <p>Standard digest and ligation workflow.</p>
-        <ol>
-          <li>[Digest setup]</li>
-          <li>[Cleanup]</li>
-          <li>[Ligation ratio]</li>
-          <li>[Transformation and screening]</li>
-        </ol>
-      </div>
-    </details>
-    <p class="note">For longer protocols, link to a PDF or a protocols.io page instead of writing the steps here.</p>
-  </section>
+<section id="protocols">
+<h2>Protocols</h2>
+<p>Methods I use in the lab, condensed into working notes. Open one to read it.</p>
 
-  <section id="experience">
-    <h2>Experience and education</h2>
-    <div class="row">
-      <div class="when">2026 – now</div>
-      <div><h3>Synthetic biologist, Genion</h3><p>R&amp;D on a novel DNA assembly method. Cyprus.</p></div>
-    </div>
-    <div class="row">
-      <div class="when">[Years]</div>
-      <div><h3>Laboratory work, Biochemia Diagnostic Labs</h3><p>[Describe your lab role.]</p></div>
-    </div>
-    <div class="row">
-      <div class="when">[Years]</div>
-      <div><h3>MSc Pathology</h3><p>[University]. Research on [topic].</p></div>
-    </div>
-    <div class="row">
-      <div class="when">[Years]</div>
-      <div><h3>BSc Biology</h3><p>[University]</p></div>
-    </div>
-  </section>
+<p class="grp">Cloning</p>
+<details><summary>Primer design</summary><div class="body"><ul>
+<li>Length 18–22 nt, Tm 52–58 °C (primer pair within 5 °C), GC content 40–60%.</li>
+<li>Avoid hairpins, dimers and long runs of one base, especially G or C. Keep the 3′ end specific to the target.</li>
+<li>Add four extra nucleotides (for example AAAA) before a restriction site so the enzyme can cut.</li>
+<li>Design check primers on the plasmid, the same distance from the cloning site on both sides, to confirm the insert.</li>
+<li>Check quality and specificity with Primer3, SMS2, Primer-BLAST and Benchling.</li></ul></div></details>
+<details><summary>PCR, agarose gel and DNA quantification</summary><div class="body"><ul>
+<li>Start the annealing temperature from the NEB Tm calculator. Extension is 1 min per kb. Add 1–5% DMSO for structured or large templates.</li>
+<li>Most gels are 1% agarose in TAE: raise the percentage for small fragments, lower it for large ones.</li>
+<li>Run at 100–120 V for about 30 min (80 V for about 50 min for large fragments). Keep UV exposure short.</li>
+<li>Quantify on a Nanodrop with the buffer as blank. A 260/280 ratio near 1.8 and a 260/230 ratio of 2.0–2.2 indicate clean DNA.</li></ul></div></details>
+<details><summary>Restriction digest and gel extraction</summary><div class="body"><ul>
+<li>Prefer enzymes that leave non-compatible ends, so the vector cannot re-ligate to itself.</li>
+<li>Use a common buffer where both enzymes keep at least 75% activity. Otherwise digest sequentially with a cleanup between steps.</li>
+<li>Keep glycerol below 5% of the reaction to avoid star activity. Incubate at 37 °C for 2–3 h, or overnight.</li>
+<li>Gel-extract the digested vector so the small cut-out fragment cannot compete in the ligation.</li>
+<li>For the extraction, cut the band tightly, dissolve it at 60 °C, bind to a spin column, wash with ethanol buffer, dry-spin, and elute in 30 µL after 2 min.</li></ul></div></details>
+<details><summary>Ligation</summary><div class="body"><ul>
+<li>T4 DNA ligase at 16 °C overnight. Vector to insert molar ratio is usually 1:3 (try 1:1 and 1:5 too).</li>
+<li>Insert mass (ng) = (insert length ÷ vector length) × ratio × vector mass. For a 3,000 bp vector (100 ng) and a 500 bp insert at 3:1: (500 ÷ 3000) × 3 × 100 = 50 ng.</li>
+<li>Always run a vector-only plus ligase control. Your real ligation should give far more colonies.</li>
+<li>Aliquot the ligase buffer once, because its ATP degrades with repeated freeze–thaw.</li></ul></div></details>
+<details><summary>Transformation and competent cells</summary><div class="body">
+<p><strong><em>E. coli</em>.</strong></p><ul>
+<li>Add 1 µL plasmid to competent cells, keep on ice 20–45 min, heat shock at 42 °C for 90 s, then ice for 2 min.</li>
+<li>Add 500 µL LB, recover at 37 °C for 15–45 min, concentrate by a short spin, and plate on the right antibiotic overnight.</li>
+<li>TSS competent cells: grow to OD600 0.4–0.5, chill, spin at 3,500 g for 10 min at 4 °C, resuspend in cold TSS (10% PEG 8000, 5% DMSO, 50 mM MgCl₂ in LB) and store at −80 °C.</li></ul>
+<p><strong><em>Agrobacterium</em> GV3101.</strong></p><ul>
+<li>CaCl₂ competent cells grown at 28 °C to OD600 0.3–0.4, washed cold and frozen in 15% glycerol.</li>
+<li>Mix 1 µg plasmid with cells, freeze in liquid nitrogen, thaw at 37 °C for 5 min, recover in 1 mL LB at 28 °C for 1–3 h, then plate with antibiotics (colonies in about 2 days).</li></ul></div></details>
+<details><summary>Plasmid miniprep</summary><div class="body"><ul>
+<li>Pellet 10 mL of overnight culture and resuspend in buffer with RNase A.</li>
+<li>Add lysis buffer, mix gently for about 2 min, neutralize, then spin for 10 min at top speed.</li>
+<li>Continue with the kit's column steps. Every kit differs, so follow its manual.</li></ul></div></details>
+<details><summary>Gibson assembly</summary><div class="body"><ul>
+<li>Combine about 50 ng vector, 20–30 ng insert and the Gibson master mix (exonuclease, polymerase, ligase) in water.</li>
+<li>Incubate at 50 °C for 15–30 min, with more time for more fragments, then transform.</li></ul></div></details>
 
-  <section id="skills">
-    <h2>Skills</h2>
-    <div class="skills">
-      <div><h3>Wet lab</h3><p>Molecular cloning, enzyme engineering, recombinant protein production, gel analysis.</p></div>
-      <div><h3>Computational</h3><p>Bioinformatics in R. [Add sequence design tools you use.]</p></div>
-      <div><h3>Languages</h3><p>[English, Greek, and others you want to list.]</p></div>
-    </div>
-  </section>
+<p class="grp">Protein production and purification</p>
+<details><summary>Expression in <em>E. coli</em></summary><div class="body"><ul>
+<li>Strains: BL21(DE3) or NiCo21(DE3) for routine pET expression, Origami 2(DE3) or SHuffle T7 for proteins with disulfide bonds. Vector: pET28a(+) with kanamycin at 50 µg/mL.</li>
+<li>Grow to OD600 0.4–0.8, then induce with 0.2–0.5 mM IPTG.</li>
+<li>Test 37 °C for 2–3 h, 32 °C for 4–5 h and 20 °C overnight, and keep whichever gives the best soluble yield.</li>
+<li>Pellet at 5,000–6,000 rpm for 5–10 min at 4 °C and store at −80 °C.</li></ul></div></details>
+<details><summary>Cell lysis and Ni-NTA purification</summary><div class="body"><ul>
+<li>Resuspend in Tris/NaCl/low-imidazole buffer at pH 8.0 (away from the protein's pI) and sonicate on ice.</li>
+<li>Clear the lysate by centrifuging at 47,000 g for 50 min at 4 °C, then filter.</li>
+<li>Bind to Ni-NTA (batch binding for 1–2 h at 4 °C works well), equilibrate with 10–20 mM imidazole, wash at about 40 mM and elute at about 400 mM.</li>
+<li>Regenerate the beads in sequence: water, 100 mM EDTA, water, NaOH, water, NiSO₄, water. Store in 20% ethanol.</li>
+<li>Remove imidazole with a PD-10 column or a centrifugal concentrator at 5,000 g.</li></ul></div></details>
+<details><summary>Size exclusion chromatography (ÄKTA pure)</summary><div class="body"><ul>
+<li>Large molecules elute first. Filter and degas all buffers and filter the sample.</li>
+<li>Load the sample into the super-loop by syringe without any bubbles, then inject.</li>
+<li>Run at about 2 mL/min and stay within the column's pressure limit.</li>
+<li>Start collecting fractions only after the column's dead volume has passed.</li></ul></div></details>
 
-  <section id="contact">
-    <h2>Contact</h2>
-    <p>I'm open to collaborations and to roles that involve regular travel.</p>
-    <p><a href="mailto:saridis70@gmail.com">saridis70@gmail.com</a><br>
-    <a href="#">LinkedIn</a> · <a href="#">GitHub</a> · <a href="#">Google Scholar</a></p>
-  </section>
+<p class="grp">Analysis</p>
+<details><summary>SDS-PAGE and Western blot</summary><div class="body"><ul>
+<li>Boil samples for 10 min in loading buffer. Use a 10%, 12% or 15% separating gel under a stacking gel, with a protein ladder in the first lane.</li>
+<li>Stain with Coomassie for 15–30 min and destain for about 30 min.</li>
+<li>For a Western blot, transfer at 12 V for 45 min, block in 5% milk in TBS-Tween for 1 h, add anti-His antibody (1:3000) for 1 h, wash 3 × 15 min, and image with luminol and peroxide.</li></ul></div></details>
+<details><summary>BCA protein assay</summary><div class="body"><ul>
+<li>Prepare BSA standards (0–0.8 mg/mL) and a working reagent from reagents A and B at 50:1.</li>
+<li>Dilute samples 10×, add 50 µL of sample to 1 mL of reagent, and incubate at 37 °C for 30 min and at room temperature for 5 min.</li>
+<li>Read absorbance at 562 nm and calculate concentrations from the standard curve.</li></ul></div></details>
+<p class="note">These are starting points from my own practice. Check kit manuals and optimize for your system.</p>
+</section>
 
-  <footer>© <span id="yr">2026</span> Pavlos</footer>
+<section id="experience">
+<h2>Experience and education</h2>
+<div class="row"><div class="when">Jan 2026 – now</div><div><h3>R&amp;D Scientist, GENEON</h3><p>Nicosia, Cyprus. Development of a novel DNA assembly method.</p></div></div>
+<div class="row"><div class="when">Jun 2024 – Nov 2025</div><div><h3>Research Assistant, Agricultural University of Athens</h3><p>Gene silencing strategies (HIGS and SIGS) against fungal plant pathogens.</p></div></div>
+<div class="row"><div class="when">Jan – May 2024</div><div><h3>Erasmus research internship, National Institute of Chemistry</h3><p>Ljubljana, Slovenia. Antiviral minibinder proteins.</p></div></div>
+<div class="row"><div class="when">Nov 2022 – Dec 2023</div><div><h3>MSc thesis, Skretas Lab</h3><p>National Hellenic Research Foundation, Athens. Enzyme characterization.</p></div></div>
+<div class="row"><div class="when">Jan 2022 – Dec 2023</div><div><h3>Biologist, Biochemia Diagnostic Labs</h3><p>Athens. SARS-CoV-2 RT-qPCR, and ELISA and chemiluminescence tests for autoimmune diseases.</p></div></div>
+<div class="row"><div class="when">Oct 2021 – Dec 2023</div><div><h3>MSc Biotechnology</h3><p>National and Kapodistrian University of Athens.</p></div></div>
+<div class="row"><div class="when">Oct 2015 – Dec 2020</div><div><h3>BSc Biology</h3><p>National and Kapodistrian University of Athens. Thesis published in <em>Plants</em>.</p></div></div>
+</section>
+
+<section id="skills">
+<h2>Skills</h2>
+<div class="skills">
+<div><h3>Wet lab</h3><p>Cloning (restriction, Gibson, BioBrick), PCR and qPCR, protein expression and purification (Ni-NTA, Strep-Tactin, SEC), SDS-PAGE, Western blot, ELISA, enzymatic assays, BCA.</p></div>
+<div><h3>Computational</h3><p>NCBI, UniProt, PDB, BLAST, Clustal Omega, AlphaFold2, PyMOL, MEGA, Benchling, Primer3. Statistics in GraphPad Prism and R.</p></div>
+<div><h3>Languages and recognition</h3><p>Greek (native), English (full professional, Certificate of Proficiency). Regeneration finalist 2021–2022.</p></div>
+</div>
+</section>
+
+<section id="contact">
+<h2>Contact</h2>
+<p>I'm open to collaborations and to roles that involve regular travel.</p>
+<p><a href="mailto:saridis70@gmail.com">saridis70@gmail.com</a><br><a href="https://www.linkedin.com/in/saridis/">LinkedIn</a></p>
+</section>
+<footer>© <span id="yr">2026</span> Pavlos Saridis</footer>
 </main>
-
 </div>
 <script>
-document.getElementById('yr').textContent = new Date().getFullYear();
-(function(){
-  var links = document.querySelectorAll('nav a');
-  if(!('IntersectionObserver' in window)) return;
-  var io = new IntersectionObserver(function(es){
-    es.forEach(function(e){
-      if(e.isIntersecting){
-        links.forEach(function(l){ l.classList.toggle('on', l.getAttribute('href') === '#'+e.target.id); });
-      }
-    });
-  },{rootMargin:'-20% 0px -70% 0px'});
-  document.querySelectorAll('main section').forEach(function(s){ io.observe(s); });
-})();
+document.getElementById('yr').textContent=new Date().getFullYear();
+(function(){var l=document.querySelectorAll('nav a');if(!('IntersectionObserver' in window))return;
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){l.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-20% 0px -70% 0px'});
+document.querySelectorAll('main section').forEach(function(s){io.observe(s)})})();
 </script>
 </body>
 </html>
