@@ -12,29 +12,35 @@
 :root{--paper:#F1F4F6;--panel:#E4EAEE;--ink:#13232D;--muted:#51656F;--line:#C3CFD6;--accent:#2F3FD6;--head:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;--body:"Source Serif 4",Georgia,serif}
 @media (prefers-color-scheme:dark){:root{--paper:#10191F;--panel:#18252D;--ink:#E6EDF1;--muted:#98AAB4;--line:#2B3C46;--accent:#8E9AFF}}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:1.5rem}
+html{scroll-behavior:smooth;scroll-padding-top:4rem}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.65 var(--body)}
 a{color:var(--accent);text-underline-offset:3px}
 a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.wrap{display:grid;grid-template-columns:15rem minmax(0,1fr);gap:4rem;max-width:68rem;margin:0 auto;padding:3rem 1.5rem 5rem}
-aside{position:sticky;top:3rem;align-self:start}
-.name{font:700 1.5rem/1.2 var(--head);margin:0 0 .25rem}
-.role{margin:0 0 2rem;color:var(--muted);font-size:.95rem}
-nav ul{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
-nav a{display:block;padding:.3rem 0 .3rem 1rem;margin-left:-2px;border-left:2px solid transparent;color:var(--muted);text-decoration:none;font:500 .95rem var(--head)}
-nav a:hover,nav a.on{color:var(--ink);border-left-color:var(--accent)}
+.top{position:sticky;top:0;z-index:20;background:#0B1F2A;color:#E6EDF1}
+.top .in{max-width:68rem;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;gap:0 2rem;flex-wrap:wrap}
+.brand{font:700 1.05rem var(--head);padding:.9rem 0;margin-right:auto;color:#fff;text-decoration:none}
+.top nav ul{list-style:none;margin:0;padding:0;display:flex;gap:0 1.4rem;flex-wrap:wrap}
+.top nav a,.top .has button{display:block;padding:.9rem 0;color:#B9CAD3;text-decoration:none;font:500 .95rem var(--head);background:none;border:0;cursor:pointer}
+.top nav a:hover,.top nav a.on,.top .has button:hover{color:#fff}
+.has{position:relative}
+.top .menu{display:none;position:absolute;top:100%;left:0;min-width:17rem;background:#0B1F2A;padding:.4rem 1.2rem .7rem;border-top:2px solid #6F7DFF}
+.has:hover .menu,.has:focus-within .menu,.has.open .menu{display:block}
+.top .menu a{padding:.3rem 0;font-size:.9rem}
+.hero{position:relative;min-height:90vh;display:grid;place-items:center;text-align:center;background:linear-gradient(160deg,#0B1F2A 20%,#15485A);color:#fff;overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero .c{position:relative;max-width:40rem;padding:3rem 1.5rem}
+.hero h1{font:700 clamp(2.2rem,6vw,4rem)/1.05 var(--head);letter-spacing:.06em;text-transform:uppercase;margin:0 0 1rem}
+.hero .sub{font:500 1.15rem var(--head);color:#9FD8D0;margin:0 0 1rem}
+.hero p{margin:0 auto 1.6rem;font-size:1.1rem;color:#D5E2E8}
+.hero .btn{display:inline-block;padding:.65rem 1.6rem;border:1.5px solid #fff;color:#fff;text-decoration:none;font:500 1rem var(--head);border-radius:3px}
+.hero .btn:hover{background:#fff;color:#0B1F2A}
+.hero .btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.soc{margin-top:1.8rem;display:flex;gap:1.4rem;justify-content:center;font:500 .95rem var(--head)}
+.soc a{color:#B9CAD3}
+main{max-width:52rem;margin:0 auto;padding:4rem 1.5rem 5rem}
 section{padding:0 0 3.5rem}
 h2{font:700 1.5rem/1.2 var(--head);margin:0 0 1.25rem;padding-top:.5rem;border-top:2px solid var(--ink)}
-h1{font:700 clamp(2.2rem,5vw,3.4rem)/1.08 var(--head);letter-spacing:-.02em;margin:0 0 1.25rem;max-width:18ch}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) 9rem;gap:2rem;align-items:start;padding-bottom:3.5rem}
-.lead{font-size:1.2rem;max-width:36rem;margin:0 0 1.5rem}
-.ladder{width:100%;height:auto}
-.ladder text{font:500 9px var(--head);fill:var(--muted)}
-.ladder rect{fill:var(--ink)}
-.btns a{display:inline-block;margin:0 .5rem .5rem 0;padding:.5rem 1rem;border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;font:500 .95rem var(--head);border-radius:3px}
-.btns a:first-child{background:var(--ink);color:var(--paper)}
-.btns a:hover{border-color:var(--accent)}
 .row{display:grid;grid-template-columns:8rem minmax(0,1fr);gap:1.5rem;padding:1.1rem 0;border-bottom:1px solid var(--line)}
 .row:first-of-type{padding-top:0}
 .when{font:500 .9rem var(--head);color:var(--muted);padding-top:.2rem}
@@ -60,39 +66,27 @@ details[open] summary::after{content:"−"}
 .body li{margin:.15rem 0}
 .note{font-size:.9rem;color:var(--muted);margin:1.2rem 0 0}
 footer{color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);padding-top:1rem}
-@media (max-width:52rem){
-.wrap{grid-template-columns:1fr;gap:2rem;padding-top:1.5rem}
-aside{position:static}
-nav ul{display:flex;flex-wrap:wrap;gap:.25rem 1rem;border-left:0}
-nav a{padding:.2rem 0;border-left:0;border-bottom:2px solid transparent;margin:0}
-nav a:hover,nav a.on{border-bottom-color:var(--accent)}
-.hero{grid-template-columns:1fr}
-.ladder{max-width:9rem}
-.row{grid-template-columns:1fr;gap:.2rem}}
+@media (max-width:52rem){.row{grid-template-columns:1fr;gap:.2rem}.top .menu{position:static}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<aside>
-<p class="name">Pavlos Saridis</p>
-<p class="role">Biotechnologist<br>Nicosia, Cyprus</p>
+<header class="top"><div class="in">
+<a class="brand" href="#top">Pavlos Saridis</a>
 <nav aria-label="Sections"><ul>
-<li><a href="#about">About</a></li><li><a href="#projects">Projects</a></li><li><a href="#publications">Publications</a></li><li><a href="#protocols">Protocols</a></li><li><a href="#experience">Experience</a></li><li><a href="#skills">Skills</a></li><li><a href="#contact">Contact</a></li>
-</ul></nav>
-</aside>
+<li><a href="#top">Home</a></li><li><a href="#projects">Projects</a></li><li><a href="#publications">Publications</a></li>
+<li class="has"><button type="button" aria-expanded="false">Protocols ▾</button><div class="menu" id="pmenu"></div></li>
+<li><a href="#experience">Experience</a></li><li><a href="#skills">Skills</a></li><li><a href="#contact">Contact</a></li>
+</ul></nav></div></header>
+<div class="hero" id="top">
+<canvas id="bac" aria-hidden="true"></canvas>
+<div class="c">
+<h1>Pavlos Saridis</h1>
+<p class="sub">Biotechnology · DNA assembly · Protein engineering</p>
+<p>I build and test new ways to assemble DNA. I'm an R&amp;D scientist at GENEON, with a background in molecular cloning, enzyme engineering and recombinant protein production.</p>
+<a class="btn" href="#projects">Learn more</a>
+<div class="soc"><a href="https://www.linkedin.com/in/saridis/">LinkedIn</a><a href="mailto:saridis70@gmail.com">Email</a></div>
+</div></div>
 <main>
-<div class="hero">
-<div>
-<h1>I build and test new ways to assemble DNA.</h1>
-<p class="lead">R&amp;D scientist at GENEON, working on a novel DNA assembly method. My background is in molecular cloning, enzyme engineering and recombinant protein production.</p>
-<div class="btns"><a href="#projects">See projects</a><a href="#protocols">Read protocols</a></div>
-</div>
-<svg class="ladder" viewBox="0 0 120 190" role="img" aria-label="DNA ladder with bands from 10,000 to 250 base pairs">
-<rect x="40" y="10" width="70" height="5"/><rect x="40" y="32" width="70" height="5"/><rect x="40" y="58" width="70" height="4"/><rect x="40" y="86" width="70" height="4"/><rect x="40" y="114" width="70" height="3"/><rect x="40" y="146" width="70" height="3"/><rect x="40" y="176" width="70" height="2"/>
-<text x="0" y="16">10 kb</text><text x="0" y="38">5 kb</text><text x="0" y="63">3 kb</text><text x="0" y="91">2 kb</text><text x="0" y="119">1 kb</text><text x="0" y="151">500</text><text x="0" y="181">250</text>
-</svg>
-</div>
-
 <section id="about">
 <h2>About</h2>
 <p>I'm a biologist with an MSc in Biotechnology from the National and Kapodistrian University of Athens. My work spans molecular biology, protein production and applied biotechnology: minibinder proteins against viruses, enzymes for industrial use, and gene-silencing strategies against plant pathogens.</p>
@@ -233,12 +227,36 @@ nav a:hover,nav a.on{border-bottom-color:var(--accent)}
 </section>
 <footer>© <span id="yr">2026</span> Pavlos Saridis</footer>
 </main>
-</div>
 <script>
 document.getElementById('yr').textContent=new Date().getFullYear();
 (function(){var l=document.querySelectorAll('nav a');if(!('IntersectionObserver' in window))return;
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){l.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-20% 0px -70% 0px'});
 document.querySelectorAll('main section').forEach(function(s){io.observe(s)})})();
+
+(function(){
+var m=document.getElementById('pmenu'),has=m.parentNode,btn=has.querySelector('button');
+document.querySelectorAll('#protocols details').forEach(function(d,i){
+ d.id='p'+i;var a=document.createElement('a');a.href='#p'+i;a.textContent=d.querySelector('summary').textContent;
+ a.addEventListener('click',function(){d.open=true;has.classList.remove('open')});m.appendChild(a)});
+btn.addEventListener('click',function(){var o=has.classList.toggle('open');btn.setAttribute('aria-expanded',o)});
+window.addEventListener('hashchange',function(){var d=document.querySelector(location.hash+'[id^=p]');if(d&&d.tagName==='DETAILS')d.open=true});
+var c=document.getElementById('bac'),x=c.getContext('2d'),W,H,bs=[],still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function size(){var r=c.getBoundingClientRect(),d=window.devicePixelRatio||1;W=r.width;H=r.height;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)}
+function mk(px,py,a,l){return{x:px,y:py,a:a,l:l,w:5+Math.random()*3,s:.15+Math.random()*.35,t:Math.random()*6,g:.01+Math.random()*.02}}
+function init(){size();bs=[];for(var i=0;i<26;i++)bs.push(mk(Math.random()*W,Math.random()*H,Math.random()*6.28,12+Math.random()*14))}
+function draw(b){x.save();x.translate(b.x,b.y);x.rotate(b.a);x.beginPath();
+ var h=b.l/2,r=b.w/2;x.moveTo(-h+r,-r);x.lineTo(h-r,-r);x.arc(h-r,0,r,-1.5708,1.5708);x.lineTo(-h+r,r);x.arc(-h+r,0,r,1.5708,4.7124);x.closePath();
+ x.fillStyle='rgba(159,216,208,.16)';x.fill();x.strokeStyle='rgba(159,216,208,.5)';x.lineWidth=1;x.stroke();x.restore()}
+function step(){x.clearRect(0,0,W,H);var n=[];
+ bs.forEach(function(b){b.t+=.03;b.a+=Math.sin(b.t)*.02;b.x+=Math.cos(b.a)*b.s;b.y+=Math.sin(b.a)*b.s;b.l+=b.g;
+  if(b.x<-30)b.x=W+30;if(b.x>W+30)b.x=-30;if(b.y<-30)b.y=H+30;if(b.y>H+30)b.y=-30;
+  if(b.l>30){var k=b.l/2-b.w/2,dx=Math.cos(b.a)*k,dy=Math.sin(b.a)*k;b.l=14;
+   var o=mk(b.x+dx,b.y+dy,b.a+(Math.random()-.5)*.4,14);b.x-=dx;b.y-=dy;n.push(o)}});
+ bs=bs.concat(n);while(bs.length>40)bs.shift();bs.forEach(draw);
+ if(!still)requestAnimationFrame(step)}
+init();still?(bs.forEach(draw)):requestAnimationFrame(step);
+var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(function(){size();if(still){x.clearRect(0,0,W,H);bs.forEach(draw)}},150)});
+})();
 </script>
 </body>
 </html>
